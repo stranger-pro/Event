@@ -1,3 +1,4 @@
+const QRCode = require('qrcode');
 const Event = require('../models/Event');
 const LandingPage = require('../models/LandingPage');
 const RegistrationForm = require('../models/RegistrationForm');
@@ -117,8 +118,39 @@ const getPublicRegistration = asyncHandler(async (req, res) => {
   });
 });
 
+// GET /api/public/registrations/:registrationId/ticket
+const getPublicRegistrationTicketQr = asyncHandler(async (req, res) => {
+  const registrationId = String(req.params.registrationId || '')
+    .trim()
+    .toUpperCase();
+
+  const registration = await Registration.findOne({ registrationId })
+    .populate('event', 'name slug')
+    .populate('ticketCategory', 'name');
+
+  if (!registration) {
+    throw new ApiError(404, 'Registration not found');
+  }
+
+  const qrPayload = JSON.stringify({
+    registrationId: registration.registrationId,
+    event: registration.event?.slug || registration.event?.name,
+    ticket: registration.ticketCategory?.name || 'Ticket',
+  });
+
+  const pngBuffer = await QRCode.toBuffer(qrPayload, { width: 260, margin: 2 });
+
+  res.setHeader('Content-Type', 'image/png');
+  res.setHeader(
+    'Content-Disposition',
+    `inline; filename="${registration.registrationId}-ticket.png"`
+  );
+  res.status(200).send(pngBuffer);
+});
+
 module.exports = {
   getPublicEventBySlug,
   registerForEvent,
   getPublicRegistration,
+  getPublicRegistrationTicketQr,
 };

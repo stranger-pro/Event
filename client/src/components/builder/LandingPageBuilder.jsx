@@ -197,18 +197,79 @@ export default function LandingPageBuilder({ event, onSaved }) {
     const { type, content } = section;
 
     if (type === 'about') {
+      const images = Array.isArray(content?.images) ? content.images : [];
       return (
-        <Textarea
-          label="About Text"
-          rows={4}
-          value={content?.text || ''}
-          onChange={(e) =>
-            updateSection(index, {
-              content: { ...(content || {}), text: e.target.value },
-            })
-          }
-          placeholder="Tell visitors what makes this event special..."
-        />
+        <div className="space-y-3">
+          <Textarea
+            label="About Text"
+            rows={4}
+            value={content?.text || ''}
+            onChange={(e) =>
+              updateSection(index, {
+                content: { ...(content || {}), text: e.target.value },
+              })
+            }
+            placeholder="Tell visitors what makes this event special..."
+          />
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-slate-600">
+              Section Images (optional)
+            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                <Upload className="h-3.5 w-3.5" />
+                <span>
+                  {uploadingKey === `about-${index}` ? 'Uploading...' : 'Add Image'}
+                </span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="hidden"
+                  onChange={(e) =>
+                    handleImageUpload(
+                      e.target.files?.[0],
+                      `about-${index}`,
+                      (url) =>
+                        updateSection(index, {
+                          content: {
+                            ...(content || {}),
+                            images: [...images, url],
+                          },
+                        })
+                    )
+                  }
+                />
+              </label>
+            </div>
+            {images.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {images.map((imgUrl, imgIdx) => (
+                  <div key={imgIdx} className="relative">
+                    <img
+                      src={imgUrl}
+                      alt="About section"
+                      className="h-16 w-24 rounded-lg border border-slate-200 object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateSection(index, {
+                          content: {
+                            ...(content || {}),
+                            images: images.filter((_, i) => i !== imgIdx),
+                          },
+                        })
+                      }
+                      className="absolute -top-1.5 -right-1.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-red-600 text-xs text-white"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
       );
     }
 

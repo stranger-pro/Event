@@ -406,6 +406,13 @@
             "method": "GET",
             "url": "{{baseUrl}}/public/registrations/{{registrationId}}"
           }
+        },
+        {
+          "name": "Get QR Ticket Image",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/registrations/{{registrationId}}/ticket"
+          }
         }
       ]
     },

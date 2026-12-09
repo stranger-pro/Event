@@ -47,6 +47,7 @@ export default function EventDetailsForm({
     organizerPhone: initialEvent?.organizer?.phone || '',
     contactEmail: initialEvent?.contact?.email || '',
     contactPhone: initialEvent?.contact?.phone || '',
+    videoUrl: initialEvent?.videoUrl || '',
   });
   const [formError, setFormError] = useState('');
 
@@ -135,6 +136,7 @@ export default function EventDetailsForm({
           phone: form.contactPhone.trim(),
         })
       );
+      payload.append('videoUrl', form.videoUrl.trim());
     }
 
     if ((showMedia || mediaOnly) && bannerFile) {
@@ -160,7 +162,7 @@ export default function EventDetailsForm({
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
               label="Event Name *"
-              placeholder="e.g. TechFest 2027"
+              placeholder="Enter event name"
               value={form.name}
               onChange={(e) => handleChange('name', e.target.value)}
             />
@@ -254,6 +256,14 @@ export default function EventDetailsForm({
               />
             </div>
           )}
+
+          <Input
+            label="Promo Video URL (optional)"
+            type="url"
+            placeholder="https://youtube.com/..."
+            value={form.videoUrl}
+            onChange={(e) => handleChange('videoUrl', e.target.value)}
+          />
         </>
       )}
 

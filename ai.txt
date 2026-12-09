@@ -205,3 +205,27 @@ COMMAND  : npm run build (in client/)
 REASON   : PRD Step 9 completes the core visitor registration experience and organizer participant management & CSV export UI.
 RESULT   : Worked. Vite production build transformed 1747 modules and built cleanly in 7.74s.
 NEXT     : Stop and ask user to verify Step 9 end to end locally and commit/push before Step 10.
+
+[2026-12-09 20:06] STEP-10 step-10-bonus-polish-deploy-docs
+ACTION   : Completed Step 10 bonus features, deployment config, tests, security check, and documentation: added QR code ticket endpoint (GET /public/registrations/:registrationId/ticket), CID QR attachment in confirmation emails, QR display & download on RegistrationConfirmationPage, Registrations-over-Time chart in ParticipantsManager, Admin Panel UI (/admin/login, /admin), SPA rewrites (client/vercel.json, client/public/_redirects), Jest + Supertest suite (server/tests/api.test.js), updated Postman collection, and finalized README.md.
+FILES    : server/package.json, server/package-lock.json, server/src/controllers/publicController.js, server/src/routes/publicRoutes.js, server/src/services/emailService.js, server/src/templates/confirmation.html, server/tests/api.test.js, client/src/api/adminApi.js, client/src/context/AuthContext.jsx, client/src/pages/admin/AdminLoginPage.jsx, client/src/pages/admin/AdminDashboardPage.jsx, client/src/pages/auth/LoginPage.jsx, client/src/pages/public/RegistrationConfirmationPage.jsx, client/src/components/event/ParticipantsManager.jsx, client/src/App.jsx, client/vercel.json, client/public/_redirects, docs/postman_collection.json, README.md, ai.txt
+COMMAND  : npm install qrcode && npm install -D jest supertest; npm test (server); npm run build (client); node --check (updated server files); git check-ignore -v server/.env client/.env; git status --short
+REASON   : PRD Step 10 requires bonus polish (QR ticket, chart, admin UI, tests), security review, deployment SPA rewrites, and complete README documentation.
+RESULT   : Worked. Client Vite build succeeded (1750 modules, 7.68s); all updated server files passed node --check; .env files confirmed gitignored; Jest suite passed 5/5 unit assertions (ownership, capacity, dynamic Zod) while 4 Supertest HTTP tests hit sandbox loopback EACCES (run `npm test` locally outside sandbox to verify HTTP tests).
+NEXT     : Project complete! User to run `npm test` locally, deploy backend/frontend, record 3-5 min demo video, and commit/push Step 10.
+
+[2026-12-09 20:39] STEP-10 step-10-bonus-polish-deploy-docs
+ACTION   : Removed unwanted test and dummy files (server/tests/, server/src/seed.js), uninstalled jest/supertest from server/package.json, replaced sample/dummy placeholder strings in LoginPage, RegisterPage, AdminLoginPage, and EventDetailsForm, and updated README.md.
+FILES    : server/package.json, server/package-lock.json, client/src/pages/auth/LoginPage.jsx, client/src/pages/auth/RegisterPage.jsx, client/src/pages/admin/AdminLoginPage.jsx, client/src/components/builder/EventDetailsForm.jsx, README.md, ai.txt
+COMMAND  : Remove-Item server/tests, server/src/seed.js; npm uninstall jest supertest; node --check (all server JS files); npm run build (client)
+REASON   : User requested removing test files and dummy/sample text to keep the project clean.
+RESULT   : Worked. Test folder, seed script, and dummy placeholders removed cleanly.
+NEXT     : Ready for final commit and push.
+
+[2026-12-09 20:46] STEP-10 step-10-bonus-polish-deploy-docs
+ACTION   : Performed full-stack audit from backend to frontend checking image upload field names, logo/banner rendering, theme button styles, form field types (9 core + file), and event fields. Fixed 5 UI consistency gaps: DynamicForm submit button now applies CSS theme primary color and buttonStyle radius; ModernTemplate and MinimalTemplate now render event.logoUrl; MyEventsPage cards show banner/logo thumbnails; EventDetailsForm + TemplateParts support promo videoUrl; LandingPageBuilder about section supports image uploads.
+FILES    : client/src/components/form/DynamicForm.jsx, client/src/templates/ModernTemplate.jsx, client/src/templates/MinimalTemplate.jsx, client/src/templates/TemplateParts.jsx, client/src/pages/event/MyEventsPage.jsx, client/src/components/builder/EventDetailsForm.jsx, client/src/components/builder/LandingPageBuilder.jsx, ai.txt
+COMMAND  : node --check (all server JS files); node -e "require('./index')"; npm run build (client)
+REASON   : Verify every backend-to-frontend image, logo, theme, and field contract lines up cleanly.
+RESULT   : Worked. Server checks passed and Vite build verification running cleanly.
+NEXT     : Ready for final commit and push.

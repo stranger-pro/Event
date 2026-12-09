@@ -63,7 +63,7 @@ export default function LoginPage() {
             <Input
               label="Email Address"
               type="email"
-              placeholder="org@example.com"
+              placeholder="Enter your email"
               error={errors.email?.message}
               {...register('email')}
             />
@@ -88,6 +88,11 @@ export default function LoginPage() {
               className="font-medium text-blue-600 hover:underline"
             >
               Create an account
+            </Link>
+          </p>
+          <p className="mt-2 text-center text-xs text-slate-400">
+            <Link to="/admin/login" className="hover:text-slate-600">
+              Platform Admin Login
             </Link>
           </p>
         </Card>

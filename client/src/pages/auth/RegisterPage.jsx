@@ -171,7 +171,7 @@ export default function RegisterPage() {
 
             <Input
               label="Organization Name"
-              placeholder="e.g. TechFest Committee"
+              placeholder="Enter organization name"
               error={errors.name?.message}
               {...register('name')}
             />

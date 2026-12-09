@@ -15,12 +15,21 @@ export default function MinimalTemplate({
     <div style={getThemeStyles(theme)} className="min-h-full">
       <div className="mx-auto max-w-3xl px-6 py-12">
         <div className="border-b border-black/10 pb-8">
-          <p
-            className="text-xs font-bold uppercase tracking-widest"
-            style={{ color: 'var(--primary)' }}
-          >
-            {event?.category || 'Event'} • {event?.mode || 'offline'}
-          </p>
+          <div className="flex items-center gap-2.5">
+            {event?.logoUrl && (
+              <img
+                src={event.logoUrl}
+                alt="Event logo"
+                className="h-9 w-9 rounded-lg border border-black/10 bg-white object-cover p-0.5"
+              />
+            )}
+            <p
+              className="text-xs font-bold uppercase tracking-widest"
+              style={{ color: 'var(--primary)' }}
+            >
+              {event?.category || 'Event'} • {event?.mode || 'offline'}
+            </p>
+          </div>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
             {landingPage?.heroHeading || event?.name}
           </h1>

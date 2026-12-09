@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const QRCode = require('qrcode');
 const { getTransporter } = require('../config/mailer');
 
 const templatePath = path.resolve(__dirname, '../templates/confirmation.html');
@@ -24,7 +25,7 @@ function formatEventDate(date) {
   });
 }
 
-// Send registration confirmation email; returns true/false and never throws
+// Send registration confirmation email with attached QR ticket; never throws
 async function sendConfirmation({
   to,
   participantName,
@@ -59,11 +60,25 @@ async function sendConfirmation({
   }
 
   try {
+    const qrPayload = JSON.stringify({
+      registrationId,
+      event: event.slug || event.name,
+      ticket: ticketName,
+    });
+    const qrBuffer = await QRCode.toBuffer(qrPayload, { width: 220, margin: 1 });
+
     await transporter.sendMail({
       from: process.env.EMAIL_FROM || process.env.SMTP_USER,
       to,
       subject: `Registration Confirmed: ${event.name} (${registrationId})`,
       html,
+      attachments: [
+        {
+          filename: `${registrationId}-ticket.png`,
+          content: qrBuffer,
+          cid: 'ticketqr',
+        },
+      ],
     });
     return true;
   } catch (err) {

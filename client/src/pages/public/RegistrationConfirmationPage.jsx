@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { Calendar, CheckCircle2, Mail, MapPin, Ticket } from 'lucide-react';
+import {
+  Calendar,
+  CheckCircle2,
+  Download,
+  Mail,
+  MapPin,
+  Ticket,
+} from 'lucide-react';
 import { fetchPublicRegistration } from '../../api/publicApi';
 import { Badge, Button, Card, Spinner } from '../../components/ui';
 import EventUnavailablePage from './EventUnavailablePage';
 import { formatDate } from '../../utils/formatters';
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export default function RegistrationConfirmationPage() {
   const { registrationId } = useParams();
@@ -52,6 +62,7 @@ export default function RegistrationConfirmationPage() {
 
   const ev = registration.event;
   const ticket = registration.ticketCategory;
+  const qrUrl = `${API_BASE_URL}/public/registrations/${registration.registrationId}/ticket`;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
@@ -75,6 +86,24 @@ export default function RegistrationConfirmationPage() {
           <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-blue-900">
             {registration.registrationId}
           </p>
+        </div>
+
+        {/* QR Ticket */}
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
+          <img
+            src={qrUrl}
+            alt={`QR ticket for ${registration.registrationId}`}
+            className="h-40 w-40 rounded-lg border border-slate-100 p-1"
+          />
+          <a
+            href={qrUrl}
+            download={`${registration.registrationId}-ticket.png`}
+          >
+            <Button size="sm" variant="outline">
+              <Download className="h-4 w-4" />
+              Download QR Ticket
+            </Button>
+          </a>
         </div>
 
         <div className="space-y-3 rounded-xl border border-slate-200 p-4 text-sm">
@@ -114,7 +143,7 @@ export default function RegistrationConfirmationPage() {
           <Mail className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
           <p>
             Please check your email (<strong>{registration.email}</strong>) for
-            your confirmation details and save your registration ID for check-in.
+            your confirmation details and keep your QR ticket ready at check-in.
           </p>
         </div>
 

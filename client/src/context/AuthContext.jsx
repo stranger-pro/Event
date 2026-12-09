@@ -99,6 +99,7 @@ export function AuthProvider({ children }) {
     login,
     register,
     logout,
+    setSession: saveSession,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

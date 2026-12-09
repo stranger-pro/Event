@@ -312,6 +312,10 @@ export default function DynamicForm({
         type="submit"
         loading={submitting}
         className={`w-full ${radiusClass}`}
+        style={{
+          backgroundColor: 'var(--primary, #2563eb)',
+          borderRadius: 'var(--btn-radius, 0.5rem)',
+        }}
       >
         {previewMode ? 'Test Validation (Preview)' : submitLabel}
       </Button>

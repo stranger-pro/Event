@@ -17,12 +17,21 @@ export default function ModernTemplate({
         {/* Split Hero Card */}
         <div className="grid items-center gap-6 rounded-2xl border border-black/10 p-6 shadow-sm md:grid-cols-2">
           <div>
-            <span
-              className="inline-block rounded-full px-3 py-1 text-xs font-semibold text-white"
-              style={{ backgroundColor: 'var(--primary)' }}
-            >
-              {event?.category || 'Event'} • {event?.mode || 'offline'}
-            </span>
+            <div className="flex items-center gap-2.5">
+              {event?.logoUrl && (
+                <img
+                  src={event.logoUrl}
+                  alt="Event logo"
+                  className="h-10 w-10 rounded-lg border border-black/10 bg-white object-cover p-0.5"
+                />
+              )}
+              <span
+                className="inline-block rounded-full px-3 py-1 text-xs font-semibold text-white"
+                style={{ backgroundColor: 'var(--primary)' }}
+              >
+                {event?.category || 'Event'} • {event?.mode || 'offline'}
+              </span>
+            </div>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
               {landingPage?.heroHeading || event?.name}
             </h1>

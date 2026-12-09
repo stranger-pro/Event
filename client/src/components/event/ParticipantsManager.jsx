@@ -160,6 +160,45 @@ export default function ParticipantsManager({ event }) {
         </Card>
       </div>
 
+      {/* Registrations Over Time Chart (Bonus) */}
+      {stats?.registrationsOverTime?.length > 0 && (
+        <Card>
+          <h3 className="mb-3 text-sm font-semibold text-slate-900">
+            Registrations Over Time
+          </h3>
+          <div className="flex items-end gap-3 overflow-x-auto pb-2" style={{ minHeight: '140px' }}>
+            {(() => {
+              const maxCount = Math.max(
+                1,
+                ...stats.registrationsOverTime.map((d) => d.count)
+              );
+              return stats.registrationsOverTime.map((point) => {
+                const heightPct = Math.max(12, Math.round((point.count / maxCount) * 100));
+                return (
+                  <div
+                    key={point.date}
+                    className="flex min-w-14 flex-col items-center gap-1"
+                  >
+                    <span className="text-xs font-semibold text-slate-700">
+                      {point.count}
+                    </span>
+                    <div className="flex h-24 w-8 items-end rounded bg-slate-100 p-0.5">
+                      <div
+                        className="w-full rounded bg-blue-600 transition-all"
+                        style={{ height: `${heightPct}%` }}
+                      />
+                    </div>
+                    <span className="text-[11px] text-slate-500">
+                      {point.date.slice(5)}
+                    </span>
+                  </div>
+                );
+              });
+            })()}
+          </div>
+        </Card>
+      )}
+
       {/* Filters + Export */}
       <Card padding="p-4">
         <div className="grid gap-3 md:grid-cols-5">

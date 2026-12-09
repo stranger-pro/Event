@@ -1,4 +1,4 @@
-import { Calendar, Clock, MapPin, Globe, Mail, Phone } from 'lucide-react';
+import { Calendar, Clock, MapPin, Globe, Mail, Phone, Video } from 'lucide-react';
 import { formatDate } from '../utils/formatters';
 
 export function getThemeStyles(theme = {}) {
@@ -238,6 +238,17 @@ export function EventMetaRow({ event }) {
           <MapPin className="h-4 w-4" />
           {event.venue}
         </span>
+      )}
+      {event?.videoUrl && (
+        <a
+          href={event.videoUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 underline"
+        >
+          <Video className="h-4 w-4" />
+          Promo Video
+        </a>
       )}
     </div>
   );

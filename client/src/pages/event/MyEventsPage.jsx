@@ -143,8 +143,24 @@ export default function MyEventsPage() {
           {events.map((ev) => (
             <Card key={ev._id} className="flex flex-col justify-between gap-4">
               <div>
+                {ev.bannerUrl && (
+                  <img
+                    src={ev.bannerUrl}
+                    alt={ev.name}
+                    className="mb-3 h-32 w-full rounded-lg object-cover"
+                  />
+                )}
                 <div className="mb-2 flex items-start justify-between gap-2">
-                  <Badge status={ev.status} />
+                  <div className="flex items-center gap-2">
+                    {ev.logoUrl && (
+                      <img
+                        src={ev.logoUrl}
+                        alt="Logo"
+                        className="h-7 w-7 rounded border border-slate-200 object-cover"
+                      />
+                    )}
+                    <Badge status={ev.status} />
+                  </div>
                   <span className="text-xs capitalize text-slate-500">
                     {ev.mode}
                   </span>

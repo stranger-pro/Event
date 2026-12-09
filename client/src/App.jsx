@@ -10,6 +10,8 @@ import ManageEventPage from './pages/event/ManageEventPage';
 import PublicEventPage from './pages/public/PublicEventPage';
 import RegistrationConfirmationPage from './pages/public/RegistrationConfirmationPage';
 import EventUnavailablePage from './pages/public/EventUnavailablePage';
+import AdminLoginPage from './pages/admin/AdminLoginPage';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 
 export default function App() {
   return (
@@ -24,6 +26,10 @@ export default function App() {
       {/* Public auth routes */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+
+      {/* Admin routes */}
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/admin" element={<AdminDashboardPage />} />
 
       {/* Protected organization routes */}
       <Route element={<ProtectedRoute />}>
