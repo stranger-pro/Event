@@ -34,10 +34,12 @@ import EventDetailsForm from '../../components/builder/EventDetailsForm';
 import LandingPageBuilder from '../../components/builder/LandingPageBuilder';
 import FormBuilder from '../../components/builder/FormBuilder';
 import TicketBuilder from '../../components/builder/TicketBuilder';
+import ParticipantsManager from '../../components/event/ParticipantsManager';
 import TemplateRenderer from '../../templates/TemplateRenderer';
 import { formatDate, getApiErrorMessage } from '../../utils/formatters';
 
 const TABS = [
+  { id: 'participants', label: 'Participants & Stats' },
   { id: 'details', label: 'Details & Media' },
   { id: 'landing', label: 'Landing Page Builder' },
   { id: 'form', label: 'Form Builder' },
@@ -50,7 +52,7 @@ export default function ManageEventPage() {
 
   const [event, setEvent] = useState(null);
   const [landingPage, setLandingPage] = useState(null);
-  const [activeTab, setActiveTab] = useState('details');
+  const [activeTab, setActiveTab] = useState('participants');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [savingDetails, setSavingDetails] = useState(false);
@@ -267,6 +269,8 @@ export default function ManageEventPage() {
           </button>
         ))}
       </div>
+
+      {activeTab === 'participants' && <ParticipantsManager event={event} />}
 
       {activeTab === 'details' && (
         <Card>

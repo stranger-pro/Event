@@ -197,3 +197,11 @@ COMMAND  : npm run build
 REASON   : Keep entry point and router/context wiring clean and matching standard fresher React conventions.
 RESULT   : Worked. Vite build succeeded cleanly.
 NEXT     : Ready for Step 9 once user verifies and pushes Step 8.
+
+[2026-12-09 19:53] STEP-9 step-09-public-page-and-participants-ui
+ACTION   : Created client/src/api/publicApi.js, added stats/participants/export helpers to eventApi.js, built PublicEventPage (/event/:slug with SEO title/meta, template rendering, DynamicForm registration, registration state badge, remaining seats), RegistrationConfirmationPage (/registration/:registrationId), EventUnavailablePage (404/unpublished fallback), ParticipantsManager (stats cards, debounced search, ticket & date filters, paginated table, detail modal with all dynamic answers, authenticated CSV export), wired Participants & Stats tab into ManageEventPage, and updated App.jsx routes.
+FILES    : client/src/api/publicApi.js, client/src/api/eventApi.js, client/src/pages/public/PublicEventPage.jsx, client/src/pages/public/RegistrationConfirmationPage.jsx, client/src/pages/public/EventUnavailablePage.jsx, client/src/components/event/ParticipantsManager.jsx, client/src/pages/event/ManageEventPage.jsx, client/src/App.jsx, README.md, ai.txt
+COMMAND  : npm run build (in client/)
+REASON   : PRD Step 9 completes the core visitor registration experience and organizer participant management & CSV export UI.
+RESULT   : Worked. Vite production build transformed 1747 modules and built cleanly in 7.74s.
+NEXT     : Stop and ask user to verify Step 9 end to end locally and commit/push before Step 10.

@@ -100,3 +100,27 @@ export async function saveRegistrationSettings(eventId, payload) {
   const { data } = await api.put(`/events/${eventId}/registration-settings`, payload);
   return data;
 }
+
+// Event management stats & participants
+export async function fetchEventStats(eventId) {
+  const { data } = await api.get(`/events/${eventId}/stats`);
+  return data;
+}
+
+export async function fetchEventParticipants(eventId, params = {}) {
+  const { data } = await api.get(`/events/${eventId}/participants`, { params });
+  return data;
+}
+
+export async function fetchParticipantDetails(eventId, regId) {
+  const { data } = await api.get(`/events/${eventId}/participants/${regId}`);
+  return data;
+}
+
+export async function exportParticipantsCsvFile(eventId, params = {}) {
+  const response = await api.get(`/events/${eventId}/participants/export`, {
+    params,
+    responseType: 'blob',
+  });
+  return response.data;
+}

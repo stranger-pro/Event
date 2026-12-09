@@ -11,6 +11,7 @@ An event management and registration platform where organizations can sign up, c
 - Step 6 (`step-06-registration-email-participants-api`) complete — backend API complete (including `/api/admin` & startup admin bootstrap from `.env`) & Postman collection exported to `/docs`.
 - Step 7 (`step-07-frontend-foundation-auth-dashboard`) complete — Vite + React + Tailwind CSS, UI kit, Axios + AuthContext, auth pages, Dashboard, My Events.
 - Step 8 (`step-08-event-wizard-and-builders-ui`) complete — 6-step Event Wizard, Landing Page Builder + 3 templates, Form Builder + DynamicForm, Ticket Builder, Event Management actions.
+- Step 9 (`step-09-public-page-and-participants-ui`) complete — Public Event Page (`/event/:slug`), Registration Confirmation, 404 page, Stats & Participants Manager + CSV Export.
 
 ## Database Schema (ER Diagram)
 

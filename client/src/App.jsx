@@ -7,10 +7,20 @@ import DashboardPage from './pages/dashboard/DashboardPage';
 import MyEventsPage from './pages/event/MyEventsPage';
 import CreateEventWizardPage from './pages/event/CreateEventWizardPage';
 import ManageEventPage from './pages/event/ManageEventPage';
+import PublicEventPage from './pages/public/PublicEventPage';
+import RegistrationConfirmationPage from './pages/public/RegistrationConfirmationPage';
+import EventUnavailablePage from './pages/public/EventUnavailablePage';
 
 export default function App() {
   return (
     <Routes>
+      {/* Public visitor routes (no login) */}
+      <Route path="/event/:slug" element={<PublicEventPage />} />
+      <Route
+        path="/registration/:registrationId"
+        element={<RegistrationConfirmationPage />}
+      />
+
       {/* Public auth routes */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
@@ -25,9 +35,17 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* Default & fallback */}
+      {/* Default & 404 fallback */}
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route
+        path="*"
+        element={
+          <EventUnavailablePage
+            title="Page Not Found"
+            message="The page you are looking for does not exist."
+          />
+        }
+      />
     </Routes>
   );
 }
