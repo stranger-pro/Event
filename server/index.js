@@ -8,6 +8,8 @@ const rateLimit = require('express-rate-limit');
 
 const connectDB = require('./src/config/db');
 const authRoutes = require('./src/routes/authRoutes');
+const eventRoutes = require('./src/routes/eventRoutes');
+const dashboardRoutes = require('./src/routes/dashboardRoutes');
 const { notFoundHandler, errorHandler } = require('./src/middleware/error');
 
 // Fail fast if essential environment variables are missing
@@ -63,6 +65,8 @@ app.get('/api/health', (req, res) => {
 
 // API routes
 app.use('/api/auth', authRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // 404 and global error handlers
 app.use(notFoundHandler);

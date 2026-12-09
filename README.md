@@ -5,7 +5,8 @@ An event management and registration platform where organizations can sign up, c
 ## Current Progress
 - Step 1 (`step-01-project-foundation`) complete.
 - Step 2 (`step-02-database-models`) complete.
-- Step 3 (`step-03-auth-and-uploads`) complete — ready for verification.
+- Step 3 (`step-03-auth-and-uploads`) complete.
+- Step 4 (`step-04-event-and-dashboard-api`) complete — ready for verification.
 
 ## Database Schema (ER Diagram)
 
