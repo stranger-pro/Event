@@ -5,6 +5,11 @@ node_modules/
 .env
 .env.local
 .env.*.local
+PRD_Event_Platform.md
+ai.txt
+.gitignore
+README.md
+
 
 # Build outputs
 dist/
