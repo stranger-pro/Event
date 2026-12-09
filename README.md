@@ -6,7 +6,8 @@ An event management and registration platform where organizations can sign up, c
 - Step 1 (`step-01-project-foundation`) complete.
 - Step 2 (`step-02-database-models`) complete.
 - Step 3 (`step-03-auth-and-uploads`) complete.
-- Step 4 (`step-04-event-and-dashboard-api`) complete — ready for verification.
+- Step 4 (`step-04-event-and-dashboard-api`) complete.
+- Step 5 (`step-05-builder-and-ticket-api`) complete — ready for verification.
 
 ## Database Schema (ER Diagram)
 
@@ -97,4 +98,5 @@ erDiagram
 - Backend uses simple CommonJS (`require` / `module.exports`) in a clean fresher-friendly structure (`server/index.js` + `server/src/...`).
 - Environment variables are loaded with `require("dotenv").config()` and read via `process.env.*`.
 - One registration per email per event (enforced by unique compound index `{ event, email }`).
-- Registration end date must be on or before the event date (when configured).
+- Registration end date must be on or before the event date (compared against the end of the event calendar day so same-day registration cutoffs work cleanly).
+- Sum of ticket category quantities for an event cannot exceed `event.maxRegistrations` when `maxRegistrations` is configured.

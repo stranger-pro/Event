@@ -10,6 +10,18 @@ const {
   cancelEvent,
   deleteEvent,
 } = require('../controllers/eventController');
+const {
+  getLandingPage,
+  updateLandingPage,
+  uploadLandingImage,
+  getForm,
+  updateForm,
+  getTickets,
+  createTicket,
+  updateTicket,
+  deleteTicket,
+  updateRegistrationSettings,
+} = require('../controllers/builderController');
 const { protect } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const validate = require('../middleware/validate');
@@ -17,6 +29,13 @@ const {
   createEventSchema,
   updateEventSchema,
 } = require('../validators/event.validator');
+const {
+  landingPageSchema,
+  formBuilderSchema,
+  createTicketSchema,
+  updateTicketSchema,
+  registrationSettingsSchema,
+} = require('../validators/builder.validator');
 
 const router = express.Router();
 
@@ -38,5 +57,25 @@ router.patch('/:id/publish', publishEvent);
 router.patch('/:id/unpublish', unpublishEvent);
 router.patch('/:id/close-registrations', closeRegistrations);
 router.patch('/:id/cancel', cancelEvent);
+
+// Landing page builder routes
+router.get('/:id/landing-page', getLandingPage);
+router.put('/:id/landing-page', validate(landingPageSchema), updateLandingPage);
+router.post('/:id/landing-page/upload', upload.single('image'), uploadLandingImage);
+
+// Registration form builder routes
+router.get('/:id/form', getForm);
+router.put('/:id/form', validate(formBuilderSchema), updateForm);
+
+// Ticket categories & registration settings routes
+router.get('/:id/tickets', getTickets);
+router.post('/:id/tickets', validate(createTicketSchema), createTicket);
+router.put('/:id/tickets/:ticketId', validate(updateTicketSchema), updateTicket);
+router.delete('/:id/tickets/:ticketId', deleteTicket);
+router.put(
+  '/:id/registration-settings',
+  validate(registrationSettingsSchema),
+  updateRegistrationSettings
+);
 
 module.exports = router;
