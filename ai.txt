@@ -93,3 +93,19 @@ COMMAND  : node --check src/models/*.js src/seed.js; node -e "..." (loaded all 6
 REASON   : Confirm all 6 schemas, virtuals, methods, and indexes load without errors and document the database relationships for the README.
 RESULT   : Worked. All 6 models loaded cleanly; TicketCategory.remaining returned 38; Event.isRegistrationOpen returned true/false; Registration indexes verified ({event}, unique {registrationId}, unique {event,email}, {event,createdAt}, text). Live DB duplicate-key test and seed execution require local MongoDB outside sandbox.
 NEXT     : Stop and ask user to verify Step 2 (seed script & DB indexes) and commit/push before Step 3.
+
+[2026-12-09 17:25] STEP-3 step-03-auth-and-uploads
+ACTION   : Implemented Cloudinary config, uploadService (uploadToCloudinary via upload_stream, deleteFromCloudinary), Multer memoryStorage middleware (5 MB, jpeg/png/webp only), Zod validate middleware, authLimiter, auth middleware (protect, restrictTo), Zod auth validators, authController (register, login, getMe, logout, updateProfile), authRoutes, and mounted /api/auth in server/index.js.
+FILES    : server/src/config/cloudinary.js, server/src/services/uploadService.js, server/src/middleware/upload.js, server/src/middleware/validate.js, server/src/middleware/rateLimit.js, server/src/middleware/auth.js, server/src/validators/auth.validator.js, server/src/controllers/authController.js, server/src/routes/authRoutes.js, server/index.js
+COMMAND  : Remove-Item .gitkeep files in controllers, routes, services, validators
+REASON   : PRD Step 3 requires secure organization signup/login with JWT, Multer memory uploads to Cloudinary, validation, and auth rate limiting.
+RESULT   : Worked. All files created in clean, beginner-friendly CommonJS structure.
+NEXT     : Verify syntax, Zod schemas, auth middleware, and route wiring.
+
+[2026-12-09 17:27] STEP-3 step-03-auth-and-uploads
+ACTION   : Verified syntax across all Step 3 files, confirmed server/index.js loads cleanly with /api/auth mounted, and tested Zod register/login schemas, validate middleware, and restrictTo middleware in memory.
+FILES    : ai.txt, README.md
+COMMAND  : node --check ...; node -e "..." (tested registerSchema, loginSchema, validate, restrictTo)
+REASON   : Confirm Step 3 modules, validation rules, and access control helpers work without errors before user tests live DB/Cloudinary endpoints in Postman/Thunder Client.
+RESULT   : Worked. All syntax checks passed; bad register gave 4 issues, good register normalized email, login rejected invalid input, restrictTo returned 403, validate middleware returned 400 with 2 field errors.
+NEXT     : Stop and ask user to verify Step 3 endpoints locally with Postman/Thunder Client (configure Cloudinary vars in server/.env if testing logo upload) and commit/push before Step 4.

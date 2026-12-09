@@ -7,6 +7,7 @@ const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 
 const connectDB = require('./src/config/db');
+const authRoutes = require('./src/routes/authRoutes');
 const { notFoundHandler, errorHandler } = require('./src/middleware/error');
 
 // Fail fast if essential environment variables are missing
@@ -59,6 +60,9 @@ app.get('/api/health', (req, res) => {
     message: 'Server is running',
   });
 });
+
+// API routes
+app.use('/api/auth', authRoutes);
 
 // 404 and global error handlers
 app.use(notFoundHandler);
