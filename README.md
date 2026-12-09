@@ -3,10 +3,96 @@
 An event management and registration platform where organizations can sign up, create events, build custom landing pages and registration forms, manage free ticket categories with seat limits, and export participant lists.
 
 ## Current Progress
-- Step 1 (`step-01-project-foundation`) complete — ready for local verification.
+- Step 1 (`step-01-project-foundation`) complete.
+- Step 2 (`step-02-database-models`) complete — ready for verification.
+
+## Database Schema (ER Diagram)
+
+```mermaid
+erDiagram
+    ORGANIZATION ||--o{ EVENT : "organizes"
+    EVENT ||--|| LANDING_PAGE : "has one"
+    EVENT ||--|| REGISTRATION_FORM : "has one"
+    EVENT ||--o{ TICKET_CATEGORY : "offers"
+    EVENT ||--o{ REGISTRATION : "receives"
+    TICKET_CATEGORY ||--o{ REGISTRATION : "assigned to"
+
+    ORGANIZATION {
+        ObjectId _id PK
+        String name
+        String email UK
+        String phone
+        String password
+        String logoUrl
+        String logoPublicId
+        String description
+        String role
+        Boolean isActive
+    }
+
+    EVENT {
+        ObjectId _id PK
+        ObjectId organization FK
+        String name
+        String description
+        String category
+        Date date
+        String startTime
+        String endTime
+        String mode
+        String venue
+        String slug UK
+        String status
+        Date registrationStart
+        Date registrationEnd
+        Number maxRegistrations
+        Number registrationCount
+        Boolean isTakenDown
+    }
+
+    LANDING_PAGE {
+        ObjectId _id PK
+        ObjectId event FK,UK
+        String template
+        Object theme
+        String heroHeading
+        String heroSubheading
+        Array highlights
+        Array sections
+    }
+
+    REGISTRATION_FORM {
+        ObjectId _id PK
+        ObjectId event FK,UK
+        Array fields
+    }
+
+    TICKET_CATEGORY {
+        ObjectId _id PK
+        ObjectId event FK
+        String name
+        String description
+        Number quantity
+        Number registeredCount
+        Number order
+    }
+
+    REGISTRATION {
+        ObjectId _id PK
+        ObjectId event FK
+        ObjectId ticketCategory FK
+        String registrationId UK
+        Mixed data
+        String name
+        String email
+        String phone
+        String status
+        Boolean emailSent
+    }
+```
 
 ## Assumptions
 - Backend uses simple CommonJS (`require` / `module.exports`) in a clean fresher-friendly structure (`server/index.js` + `server/src/...`).
 - Environment variables are loaded with `require("dotenv").config()` and read via `process.env.*`.
-- One registration per email per event.
-- Registration end date must be on or before the event date.
+- One registration per email per event (enforced by unique compound index `{ event, email }`).
+- Registration end date must be on or before the event date (when configured).

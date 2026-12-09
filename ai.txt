@@ -77,3 +77,19 @@ COMMAND  : git check-ignore -v server/.env; git status --short; node --check ind
 REASON   : Confirm .env is never tracked by Git, dotenv loads env vars cleanly, and all Step 1 backend modules load without syntax or require errors. Live DB/HTTP port probing in sandbox was skipped after sandbox TCP timeout and declined unsandboxed run; user will verify `npm run dev` locally.
 RESULT   : Worked. .gitignore ignores server/.env, dotenv injected 6 env vars, all files passed node --check, and Express app exported cleanly.
 NEXT     : Stop and ask user to verify Step 1 (`npm run dev`, GET /api/health, 404 route) and commit/push before Step 2.
+
+[2026-12-09 17:04] STEP-2 step-02-database-models
+ACTION   : Created all 6 Mongoose schemas in server/src/models/ (Organization, Event, LandingPage, RegistrationForm, TicketCategory, Registration) with required fields, enums, defaults, trim, lowercase, timestamps, indexes, Organization pre-save password hash + comparePassword, Event.isRegistrationOpen(), and TicketCategory.remaining virtual.
+FILES    : server/src/models/Organization.js, server/src/models/Event.js, server/src/models/LandingPage.js, server/src/models/RegistrationForm.js, server/src/models/TicketCategory.js, server/src/models/Registration.js
+COMMAND  : Remove-Item server/src/models/.gitkeep
+REASON   : PRD Step 2 requires all Mongoose data models, indexes, and model-level helpers ready before building API routes. Note: Mongoose v9 uses async pre-save hook without next callback.
+RESULT   : Worked. All 6 model files created cleanly in beginner-friendly style.
+NEXT     : Create optional seed.js script, add Mermaid ER diagram to README.md, and run verification checks.
+
+[2026-12-09 17:06] STEP-2 step-02-database-models
+ACTION   : Created idempotent server/src/seed.js (1 demo org + 1 admin), added seed npm script in server/package.json, added Mermaid ER diagram to README.md, and ran syntax + in-memory model/virtual/method/index checks.
+FILES    : server/src/seed.js, server/package.json, README.md, ai.txt
+COMMAND  : node --check src/models/*.js src/seed.js; node -e "..." (loaded all 6 models, checked TicketCategory.remaining, Event.isRegistrationOpen, Registration indexes)
+REASON   : Confirm all 6 schemas, virtuals, methods, and indexes load without errors and document the database relationships for the README.
+RESULT   : Worked. All 6 models loaded cleanly; TicketCategory.remaining returned 38; Event.isRegistrationOpen returned true/false; Registration indexes verified ({event}, unique {registrationId}, unique {event,email}, {event,createdAt}, text). Live DB duplicate-key test and seed execution require local MongoDB outside sandbox.
+NEXT     : Stop and ask user to verify Step 2 (seed script & DB indexes) and commit/push before Step 3.
