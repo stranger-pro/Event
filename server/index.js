@@ -10,6 +10,9 @@ const connectDB = require('./src/config/db');
 const authRoutes = require('./src/routes/authRoutes');
 const eventRoutes = require('./src/routes/eventRoutes');
 const dashboardRoutes = require('./src/routes/dashboardRoutes');
+const publicRoutes = require('./src/routes/publicRoutes');
+const adminRoutes = require('./src/routes/adminRoutes');
+const { ensureAdminAccount } = require('./src/controllers/adminController');
 const { notFoundHandler, errorHandler } = require('./src/middleware/error');
 
 // Fail fast if essential environment variables are missing
@@ -67,6 +70,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/public', publicRoutes);
+app.use('/api/admin', adminRoutes);
 
 // 404 and global error handlers
 app.use(notFoundHandler);
@@ -76,6 +81,7 @@ const PORT = Number(process.env.PORT) || 5000;
 
 async function startServer() {
   await connectDB();
+  await ensureAdminAccount();
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });

@@ -519,7 +519,7 @@ VITE_API_URL=http://localhost:5000/api
 **Area:** Frontend | **Goal:** Working client app with auth and organization dashboard.
 
 ### Tasks
-1. Create `client/` with Vite + React. Install `tailwindcss`, `react-router-dom`, `axios`, `react-hook-form`, `zod`, `@hookform/resolvers`, `react-hot-toast`, `lucide-react`.
+1. Create `client/` with Vite + React. Install `tailwindcss`, `react-router-dom`, `axios`, `react-hook-form`, `zod`, `@hookform/resolvers`, `react-hot-toast`, `lucide-react, contextapi `.
 2. Configure Tailwind, base theme, and a reusable UI kit: `Button`, `Input`, `Textarea`, `Select`, `Card`, `Modal`, `Badge`, `Spinner`, `EmptyState`, `ErrorMessage`, `ConfirmDialog`.
 3. `api/axios.js` with base URL, token interceptor, and auto-logout on 401.
 4. `AuthContext` (login, register, logout, persist session) and `ProtectedRoute`.

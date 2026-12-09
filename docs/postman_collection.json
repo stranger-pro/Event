@@ -1,0 +1,470 @@
+{
+  "info": {
+    "name": "Event Management & Registration Platform API",
+    "description": "Complete backend API collection covering Steps 1 to 6 (Health, Auth, Dashboard, Events, Builders, Tickets, Participants, Public Registration).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "eventId", "value": "" },
+    { "key": "ticketId", "value": "" },
+    { "key": "eventSlug", "value": "" },
+    { "key": "registrationId", "value": "" },
+    { "key": "orgId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Organization",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Tech Club", "type": "text" },
+                { "key": "email", "value": "techclub@example.com", "type": "text" },
+                { "key": "phone", "value": "9876543210", "type": "text" },
+                { "key": "password", "value": "Password123", "type": "text" },
+                { "key": "description", "value": "College tech community", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Organization",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"techclub@example.com\",\n  \"password\": \"Password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current Organization",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/profile",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Tech Club Updated", "type": "text" },
+                { "key": "description", "value": "Updated description", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/stats"
+          }
+        },
+        {
+          "name": "Dashboard Events",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/events"
+          }
+        },
+        {
+          "name": "Recent Registrations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/recent-registrations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "TechFest 2027", "type": "text" },
+                { "key": "description", "value": "Annual coding and robotics festival", "type": "text" },
+                { "key": "category", "value": "Technology", "type": "text" },
+                { "key": "date", "value": "2027-02-20", "type": "text" },
+                { "key": "startTime", "value": "09:00", "type": "text" },
+                { "key": "endTime", "value": "18:00", "type": "text" },
+                { "key": "mode", "value": "offline", "type": "text" },
+                { "key": "venue", "value": "Main Auditorium", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List My Events",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Event By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"venue\": \"Auditorium Hall B\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Publish Event",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/publish"
+          }
+        },
+        {
+          "name": "Unpublish Event",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/unpublish"
+          }
+        },
+        {
+          "name": "Close Registrations",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/close-registrations"
+          }
+        },
+        {
+          "name": "Cancel Event",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/cancel"
+          }
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Builders & Tickets",
+      "item": [
+        {
+          "name": "Get Landing Page",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page"
+          }
+        },
+        {
+          "name": "Update Landing Page",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"template\": \"classic\",\n  \"heroHeading\": \"Welcome to TechFest 2027\",\n  \"heroSubheading\": \"Build, learn, and connect.\",\n  \"highlights\": [\"Free Entry\", \"Certificates\", \"Workshops\"],\n  \"theme\": {\n    \"primaryColor\": \"#2563eb\",\n    \"secondaryColor\": \"#1e40af\",\n    \"backgroundColor\": \"#ffffff\",\n    \"textColor\": \"#111827\",\n    \"fontFamily\": \"Inter\",\n    \"buttonStyle\": \"rounded\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload Landing Image",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page/upload",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "image", "type": "file", "src": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Registration Form",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/form"
+          }
+        },
+        {
+          "name": "Update Registration Form",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}/form",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fields\": [\n    { \"key\": \"full_name\", \"label\": \"Full Name\", \"type\": \"text\", \"required\": true, \"order\": 0, \"isDefault\": true },\n    { \"key\": \"email\", \"label\": \"Email Address\", \"type\": \"email\", \"required\": true, \"order\": 1, \"isDefault\": true },\n    { \"key\": \"phone\", \"label\": \"Phone Number\", \"type\": \"phone\", \"required\": true, \"order\": 2, \"isDefault\": true },\n    { \"key\": \"college\", \"label\": \"College\", \"type\": \"text\", \"required\": true, \"order\": 3 },\n    { \"key\": \"track\", \"label\": \"Track\", \"type\": \"dropdown\", \"required\": true, \"options\": [\"Web\", \"AI\", \"Cloud\"], \"order\": 4 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Ticket Categories",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/tickets"
+          }
+        },
+        {
+          "name": "Create Ticket Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}/tickets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"General Pass\",\n  \"description\": \"Standard free pass\",\n  \"quantity\": 50,\n  \"order\": 0\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Ticket Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}/tickets/{{ticketId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 60\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Ticket Category",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/tickets/{{ticketId}}"
+          }
+        },
+        {
+          "name": "Update Registration Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}/registration-settings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationStart\": \"2026-12-01T00:00:00.000Z\",\n  \"registrationEnd\": \"2027-02-19T23:59:59.000Z\",\n  \"maxRegistrations\": 100\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Event Management & Participants",
+      "item": [
+        {
+          "name": "Event Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/stats"
+          }
+        },
+        {
+          "name": "List Participants",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/participants?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Participant Details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/participants/{{registrationId}}"
+          }
+        },
+        {
+          "name": "Export Participants CSV",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/events/{{eventId}}/participants/export"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public (No Login)",
+      "item": [
+        {
+          "name": "Get Public Event",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/events/{{eventSlug}}"
+          }
+        },
+        {
+          "name": "Register Participant",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/public/events/{{eventSlug}}/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketCategoryId\": \"{{ticketId}}\",\n  \"data\": {\n    \"full_name\": \"Aarav Sharma\",\n    \"email\": \"aarav@example.com\",\n    \"phone\": \"9876543210\",\n    \"college\": \"ABC Engineering College\",\n    \"track\": \"Web\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Registration Confirmation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/registrations/{{registrationId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/admin/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@eventplatform.local\",\n  \"password\": \"Admin12345\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Platform Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        },
+        {
+          "name": "List Organizations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/organizations"
+          }
+        },
+        {
+          "name": "Toggle Organization Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/organizations/{{orgId}}/status"
+          }
+        },
+        {
+          "name": "List All Events",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/events"
+          }
+        },
+        {
+          "name": "Toggle Event Takedown",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/events/{{eventId}}/takedown"
+          }
+        }
+      ]
+    }
+  ]
+}

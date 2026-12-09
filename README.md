@@ -7,7 +7,8 @@ An event management and registration platform where organizations can sign up, c
 - Step 2 (`step-02-database-models`) complete.
 - Step 3 (`step-03-auth-and-uploads`) complete.
 - Step 4 (`step-04-event-and-dashboard-api`) complete.
-- Step 5 (`step-05-builder-and-ticket-api`) complete — ready for verification.
+- Step 5 (`step-05-builder-and-ticket-api`) complete.
+- Step 6 (`step-06-registration-email-participants-api`) complete — backend API complete (including `/api/admin` & startup admin bootstrap from `.env`) & Postman collection exported to `/docs`.
 
 ## Database Schema (ER Diagram)
 

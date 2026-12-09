@@ -22,6 +22,12 @@ const {
   deleteTicket,
   updateRegistrationSettings,
 } = require('../controllers/builderController');
+const {
+  getEventStats,
+  getParticipants,
+  getParticipantById,
+  exportParticipantsCsv,
+} = require('../controllers/participantController');
 const { protect } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const validate = require('../middleware/validate');
@@ -77,5 +83,11 @@ router.put(
   validate(registrationSettingsSchema),
   updateRegistrationSettings
 );
+
+// Event stats & participant management routes (/export must stay before /:regId)
+router.get('/:id/stats', getEventStats);
+router.get('/:id/participants', getParticipants);
+router.get('/:id/participants/export', exportParticipantsCsv);
+router.get('/:id/participants/:regId', getParticipantById);
 
 module.exports = router;

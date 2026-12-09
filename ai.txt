@@ -149,3 +149,27 @@ COMMAND  : node --check src/validators/builder.validator.js; node -e "..." (test
 REASON   : Ensure Step 5 has zero edge-case bugs before committing and moving to Step 6.
 RESULT   : Worked. All Step 5 routes, validations, XSS sanitization, ownership checks, and ticket capacity guards are complete and verified.
 NEXT     : Wait for user confirmation and git push for Step 5 before starting Step 6.
+
+[2026-12-09 18:34] STEP-6 step-06-registration-email-participants-api
+ACTION   : Implemented Nodemailer config (config/mailer.js), HTML confirmation email template (templates/confirmation.html), emailService.sendConfirmation(), registration ID generator (utils/regId.js), CSV export + formula injection escaping (utils/csv.js), registerLimiter (middleware/rateLimit.js), registrationService (computeRegistrationState, buildDynamicDataSchema, atomic TicketCategory/Event seat reservation with rollback, collision retry, 409 duplicate email), publicController + publicRoutes (/api/public), participantController + eventRoutes (/stats, /participants, /participants/export, /participants/:regId), and exported Postman collection to docs/postman_collection.json.
+FILES    : server/src/config/mailer.js, server/src/templates/confirmation.html, server/src/services/emailService.js, server/src/utils/regId.js, server/src/utils/csv.js, server/src/middleware/rateLimit.js, server/src/services/registrationService.js, server/src/controllers/publicController.js, server/src/routes/publicRoutes.js, server/src/controllers/participantController.js, server/src/routes/eventRoutes.js, server/index.js, docs/postman_collection.json, README.md
+COMMAND  : Remove-Item server/src/templates/.gitkeep
+REASON   : PRD Step 6 completes the backend with public event viewing, atomic seat-safe registration, dynamic form validation, confirmation email, participant search/filter/CSV export, stats, and Postman documentation in /docs.
+RESULT   : Worked. All files created cleanly in simple, beginner-friendly CommonJS style.
+NEXT     : Verify Step 6 modules, dynamic Zod validation, CSV escaping, registrationState, and update ai.txt.
+
+[2026-12-09 18:36] STEP-6 step-06-registration-email-participants-api
+ACTION   : Verified syntax across all Step 6 files, confirmed server/index.js loads cleanly, and tested generateRegistrationId, CSV formula-injection escaping, buildParticipantsCsv, computeRegistrationState (not_started / sold_out), and buildDynamicDataSchema (field errors + unknown key stripping).
+FILES    : ai.txt
+COMMAND  : node --check ...; node -e "..." (tested regId, csv, computeRegistrationState, buildDynamicDataSchema)
+REASON   : Confirm all Step 6 backend helpers, dynamic validation, and routes work without errors before user runs live DB, SMTP email, and last-seat concurrency tests locally.
+RESULT   : Worked. All syntax checks passed; TECH-xxxxxx regId generated; '=CMD() escaped; CSV row formatted; 4 bad dynamic fields caught; unknown keys stripped. Backend complete here (Steps 1-6) with Postman collection at docs/postman_collection.json.
+NEXT     : Stop and ask user to verify Step 6 (including Mailtrap/Gmail confirmation and last-seat concurrency test) and commit/push before starting Step 7 (Frontend).
+
+[2026-12-09 18:45] STEP-6 step-06-registration-email-participants-api
+ACTION   : Added Admin API (adminController.js, adminRoutes.js) and ensureAdminAccount() startup bootstrap so ADMIN_EMAIL and ADMIN_PASSWORD from server/.env are used automatically on server startup, mounted /api/admin in server/index.js, updated docs/postman_collection.json with Admin folder, and ran a full backend validation suite across all 40 JS files and core modules.
+FILES    : server/src/controllers/adminController.js, server/src/routes/adminRoutes.js, server/index.js, docs/postman_collection.json, README.md, ai.txt
+COMMAND  : node --check (all 40 non-node_modules .js files); node verify_backend.js (assertions across models, validators, helpers, dynamic Zod, CSV escaping, registrationState, adminController)
+REASON   : User noted ADMIN_EMAIL and ADMIN_PASSWORD were not yet wired into the running server and requested validating everything across the completed backend at once.
+RESULT   : Worked. All 40 JS files passed syntax checks; docs/postman_collection.json and package.json parsed cleanly; ALL_BACKEND_ASSERTIONS_PASSED. Live MongoDB/SMTP/Cloudinary integration tests remain for local run.
+NEXT     : Ready for user verification & git push before starting Step 7 (Frontend).
