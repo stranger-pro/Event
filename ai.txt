@@ -1,0 +1,79 @@
+================================================================================
+AI ACTIVITY LOG - EVENT MANAGEMENT & REGISTRATION PLATFORM (MERN)
+================================================================================
+
+1. COMPLETE PRD UNDERSTANDING
+-----------------------------
+Project Goal:
+Build a MERN-stack Event Management & Registration Platform where organizations
+sign up, log in, create events, build a public no-code landing page per event,
+design a custom registration form, set free ticket categories with seat limits,
+publish a public link, and manage/export participant registrations. Visitors
+open the public link without logging in, register for a free ticket, and receive
+a confirmation email. An optional Admin panel (bonus) lets the platform owner
+moderate organizations and events.
+
+Users:
+- Organization (role: "org"): Manages only its own events and registrations.
+- Visitor / Participant: No login; registers on the public event page.
+- Admin (role: "admin", Bonus): Platform owner.
+
+Fixed Tech Stack:
+- Frontend: React (Vite), Tailwind CSS, React Router, Axios, react-hook-form, Zod
+- Backend: Node.js, Express.js
+- Database: MongoDB (Mongoose ODM)
+- Email: Nodemailer (Gmail SMTP or Mailtrap sandbox)
+- File Upload: Multer (memory storage) + Cloudinary
+- Auth: JWT + bcryptjs
+- Validation: Zod on server and client
+- Extras: helmet, cors, express-rate-limit, morgan, slugify, nanoid, qrcode (bonus), CSV export
+
+The 10 Steps:
+1.  step-01-project-foundation               (Backend)  Repo, ai.txt, Express + MongoDB in index.js, env, error handling
+2.  step-02-database-models                  (Backend)  All 6 Mongoose models + indexes + helpers
+3.  step-03-auth-and-uploads                 (Backend)  Org register/login/me/logout, JWT middleware, Multer + Cloudinary
+4.  step-04-event-and-dashboard-api          (Backend)  Event CRUD, slug, publish/unpublish/close/cancel, org dashboard
+5.  step-05-builder-and-ticket-api           (Backend)  Landing page builder, form builder, ticket categories APIs
+6.  step-06-registration-email-participants-api (Backend) Public API, atomic registration, email, participants, CSV, stats
+7.  step-07-frontend-foundation-auth-dashboard (Frontend) Vite + Tailwind, UI kit, auth pages, org dashboard
+8.  step-08-event-wizard-and-builders-ui     (Frontend) Event wizard, landing builder, form builder, tickets UI
+9.  step-09-public-page-and-participants-ui  (Frontend) Public event page, dynamic form, confirmation, participants UI
+10. step-10-bonus-polish-deploy-docs         (Final)    Bonus features, security/UI polish, deploy, README, demo
+
+Assumptions & Decisions:
+1. Code is written in a clean, simple, beginner/fresher-friendly CommonJS style
+   so every line is easy to read and explain in an interview.
+2. App and server setup are combined in a single clean entry file: `server/index.js`.
+3. Environment variables are loaded via `require("dotenv").config()` in `server/index.js`
+   and accessed directly via `process.env.*` across files (with a simple startup
+   check for required vars like `MONGO_URI` and `JWT_SECRET`).
+4. One registration per email per event (unique compound index on `{ event, email }`).
+5. Registration end date must be on or before the event date (when set).
+
+================================================================================
+ACTION LOG
+================================================================================
+
+[2026-12-09 16:43] STEP-1 step-01-project-foundation
+ACTION   : Created ai.txt with full PRD understanding and beginner-friendly architecture assumptions before writing any code.
+FILES    : ai.txt
+COMMAND  : Get-ChildItem -Force c:\Users\Aditya\Desktop\Event
+REASON   : PRD Rule 0.1 requires creating ai.txt before writing code and logging all actions.
+RESULT   : Worked. Workspace has .git, .gitignore, and PRD_Event_Platform.md.
+NEXT     : Create placeholder README.md, initialize server/ with npm init -y, and install Step 1 packages.
+
+[2026-12-09 16:45] STEP-1 step-01-project-foundation
+ACTION   : Created placeholder README.md, initialized server/package.json with start/dev scripts, created .env.example and backend folder structure (models, controllers, routes, validators, services, templates, config, middleware, utils), and installed all Step 1 dependencies + nodemon.
+FILES    : README.md, server/package.json, server/package-lock.json, server/.env.example, server/src/config/db.js, server/src/utils/ApiError.js, server/src/utils/asyncHandler.js, server/src/middleware/error.js, server/index.js
+COMMAND  : npm init -y; npm install express mongoose dotenv cors helmet morgan express-rate-limit bcryptjs jsonwebtoken multer cloudinary nodemailer zod slugify nanoid; npm install -D nodemon
+REASON   : Establish clean fresher-friendly backend foundation with single server/index.js entry point, require("dotenv").config(), process.env.* usage, DB connection helper, and centralized error/404 handling.
+RESULT   : Worked. 124 prod packages and 25 dev packages installed cleanly.
+NEXT     : Create gitignored local server/.env, verify gitignore, and run syntax/module checks.
+
+[2026-12-09 16:48] STEP-1 step-01-project-foundation
+ACTION   : Created local gitignored server/.env (no secrets logged), verified gitignore and git status, and ran syntax + Express app load checks across all Step 1 files.
+FILES    : server/.env (gitignored), ai.txt
+COMMAND  : git check-ignore -v server/.env; git status --short; node --check index.js (and src files); node -e "const app = require('./index.js'); console.log('Express app loaded:', typeof app === 'function');"
+REASON   : Confirm .env is never tracked by Git, dotenv loads env vars cleanly, and all Step 1 backend modules load without syntax or require errors. Live DB/HTTP port probing in sandbox was skipped after sandbox TCP timeout and declined unsandboxed run; user will verify `npm run dev` locally.
+RESULT   : Worked. .gitignore ignores server/.env, dotenv injected 6 env vars, all files passed node --check, and Express app exported cleanly.
+NEXT     : Stop and ask user to verify Step 1 (`npm run dev`, GET /api/health, 404 route) and commit/push before Step 2.
