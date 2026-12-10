@@ -62,7 +62,7 @@ export default function RegistrationConfirmationPage() {
 
   const ev = registration.event;
   const ticket = registration.ticketCategory;
-  const qrUrl = `${API_BASE_URL}/public/registrations/${registration.registrationId}/ticket`;
+  const qrUrl = `${import.meta.env.VITE_API_URL}/public/registrations/${registration.registrationId}/ticket`;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">

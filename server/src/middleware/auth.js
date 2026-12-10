@@ -42,7 +42,31 @@ function restrictTo(...roles) {
   };
 }
 
+// Attach req.user if a valid Bearer token is present, otherwise continue as guest
+async function optionalAuth(req, res, next) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return next();
+  }
+
+  const token = authHeader.split(' ')[1];
+  if (!token) return next();
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const org = await Organization.findById(decoded.id);
+    if (org && org.isActive) {
+      req.user = org;
+    }
+  } catch {
+    // Ignore invalid/expired token on public read routes
+  }
+
+  next();
+}
+
 module.exports = {
   protect,
+  optionalAuth,
   restrictTo,
 };

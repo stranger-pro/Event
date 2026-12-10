@@ -76,7 +76,7 @@ export default function TicketBuilder({ event, onEventUpdated, onTicketsChanged 
 
   useEffect(() => {
     if (event?._id) loadTickets();
-  }, [event?._id, loadTickets]);
+  }, [event?._id]);
 
   function openAddModal() {
     setEditingTicket(null);
@@ -175,7 +175,7 @@ export default function TicketBuilder({ event, onEventUpdated, onTicketsChanged 
           <p className="text-xs font-medium uppercase text-slate-500">
             Ticket Categories
           </p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{tickets.length}</p>
+          <p className="mt-1 text-2xl font-bold text-slate-900">{tickets?.length}</p>
         </Card>
         <Card>
           <p className="text-xs font-medium uppercase text-slate-500">
@@ -225,12 +225,12 @@ export default function TicketBuilder({ event, onEventUpdated, onTicketsChanged 
             />
           ) : (
             <div className="space-y-3">
-              {tickets.map((t) => {
+              {tickets?.map((t) => {
                 const remaining =
                   t.remaining ?? Math.max(0, t.quantity - (t.registeredCount || 0));
                 return (
                   <div
-                    key={t._id}
+                    key={t?._id}
                     className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 p-3"
                   >
                     <div>
@@ -239,7 +239,7 @@ export default function TicketBuilder({ event, onEventUpdated, onTicketsChanged 
                         <p className="text-xs text-slate-500">{t.description}</p>
                       )}
                       <p className="mt-1 text-xs font-medium text-slate-600">
-                        Capacity: {t.quantity} • Booked: {t.registeredCount || 0} •
+                        Capacity: {t?.quantity} • Booked: {t?.registeredCount || 0} •
                         Remaining: {remaining}
                       </p>
                     </div>
@@ -273,23 +273,26 @@ export default function TicketBuilder({ event, onEventUpdated, onTicketsChanged 
           </h3>
           <form onSubmit={handleSaveSettings} className="space-y-4">
             <Input
-              label="Registration Start Date & Time (optional)"
+              label="Registration Start Date & Time *"
               type="datetime-local"
+              required
               value={registrationStart}
               onChange={(e) => setRegistrationStart(e.target.value)}
             />
             <Input
-              label="Registration End Date & Time (optional)"
+              label="Registration End Date & Time *"
               type="datetime-local"
+              required
               value={registrationEnd}
               onChange={(e) => setRegistrationEnd(e.target.value)}
               helperText="Must be on or before the event date"
             />
             <Input
-              label="Max Overall Registrations (optional)"
+              label="Max Overall Registrations *"
               type="number"
+              required
               min="1"
-              placeholder="Leave blank for sum of ticket quantities"
+              placeholder="50"
               value={maxRegistrations}
               onChange={(e) => setMaxRegistrations(e.target.value)}
             />
@@ -311,7 +314,7 @@ export default function TicketBuilder({ event, onEventUpdated, onTicketsChanged 
           <Input
             label="Category Name"
             placeholder="e.g. General Pass, Student Pass"
-            value={ticketForm.name}
+            value={ticketForm?.name}
             onChange={(e) =>
               setTicketForm((p) => ({ ...p, name: e.target.value }))
             }
@@ -328,7 +331,7 @@ export default function TicketBuilder({ event, onEventUpdated, onTicketsChanged 
             label="Seat Quantity"
             type="number"
             min="1"
-            value={ticketForm.quantity}
+            value={ticketForm?.quantity}
             onChange={(e) =>
               setTicketForm((p) => ({ ...p, quantity: e.target.value }))
             }

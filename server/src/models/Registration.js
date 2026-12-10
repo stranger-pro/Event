@@ -8,6 +8,11 @@ const registrationSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Organization',
+      default: null,
+    },
     ticketCategory: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'TicketCategory',

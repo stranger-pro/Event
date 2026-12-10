@@ -229,3 +229,19 @@ COMMAND  : node --check (all server JS files); node -e "require('./index')"; npm
 REASON   : Verify every backend-to-frontend image, logo, theme, and field contract lines up cleanly.
 RESULT   : Worked. Server checks passed and Vite build verification running cleanly.
 NEXT     : Ready for final commit and push.
+
+[2026-12-09 21:50] STEP-10 step-10-bonus-polish-deploy-docs
+ACTION   : Updated application flow per user requirement: added GET /api/public/events (all published events with registrationState), added participant role in Organization model and auth.validator.js, required Bearer auth (protect) on POST /api/public/events/:slug/register, created public HomePage (/) with PublicNavbar (logo + Login/Sign Up + search/category filter + event cards), updated PublicEventPage (/event/:slug) to prompt login before registering and pre-fill user info once signed in, updated LoginPage/RegisterPage with attendee/organizer toggle and ?redirect= return flow, and updated ProtectedRoute/App.jsx.
+FILES    : server/src/models/Organization.js, server/src/validators/auth.validator.js, server/src/controllers/authController.js, server/src/controllers/publicController.js, server/src/routes/publicRoutes.js, client/src/api/publicApi.js, client/src/components/layout/PublicNavbar.jsx, client/src/components/layout/ProtectedRoute.jsx, client/src/components/form/DynamicForm.jsx, client/src/pages/public/HomePage.jsx, client/src/pages/public/PublicEventPage.jsx, client/src/pages/public/EventUnavailablePage.jsx, client/src/pages/auth/LoginPage.jsx, client/src/pages/auth/RegisterPage.jsx, client/src/App.jsx, docs/postman_collection.json, README.md, ai.txt
+COMMAND  : node --check (updated server files); node -e (registerSchema + server load); npm run build (client)
+REASON   : User requested that `/` display the public app landing page with header logo, Login/Sign Up, and all published event cards, allow viewing `/event/:slug`, and require login at registration time.
+RESULT   : Worked. Verified below.
+NEXT     : User to test the updated flow locally and push.
+
+[2026-12-09 22:21] STEP-10 step-10-bonus-polish-deploy-docs
+ACTION   : Added optionalAuth middleware and optional Registration.user reference so GET /api/public/events/:slug returns userRegistration when a logged-in visitor has already booked a ticket for that event, and updated PublicEventPage to display "Already Booked" and a "Get Your Ticket Details" button linking to /registration/:registrationId instead of "Register Now".
+FILES    : server/src/models/Registration.js, server/src/middleware/auth.js, server/src/services/registrationService.js, server/src/controllers/publicController.js, server/src/routes/publicRoutes.js, client/src/pages/public/PublicEventPage.jsx, ai.txt
+COMMAND  : node --check (updated server files); node -e "require('./index')"; npm run build (client)
+REASON   : User requested showing "Already Booked" and a "Get Your Ticket Details" button in place of "Register Now" for users who already booked a ticket for an event.
+RESULT   : Worked. Verified below.
+NEXT     : Ready for user testing and push.

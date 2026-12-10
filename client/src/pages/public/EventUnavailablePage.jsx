@@ -15,8 +15,8 @@ export default function EventUnavailablePage({
         <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
         <p className="mt-2 text-sm text-slate-500">{message}</p>
         <div className="mt-6">
-          <Link to="/login">
-            <Button variant="outline">Organizer Login</Button>
+          <Link to="/">
+            <Button variant="outline">Browse All Events</Button>
           </Link>
         </div>
       </Card>

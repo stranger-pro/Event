@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { Spinner } from '../ui';
 
 export default function ProtectedRoute() {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, organization, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -18,6 +18,10 @@ export default function ProtectedRoute() {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
+  // Only organizers and admins can access /dashboard
+  if (organization?.role === 'participant') {
+    return <Navigate to="/" replace />;
+  }
+
   return <Outlet />;
 }
-

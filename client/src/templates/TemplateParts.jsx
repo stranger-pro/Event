@@ -6,12 +6,12 @@ export function getThemeStyles(theme = {}) {
     theme.buttonStyle === 'pill'
       ? '9999px'
       : theme.buttonStyle === 'square'
-      ? '0px'
-      : '0.5rem';
+        ? '0px'
+        : '0.5rem';
 
   return {
-    '--primary': theme.primaryColor || '#2563eb',
-    '--secondary': theme.secondaryColor || '#1e40af',
+    '--primary': theme.primaryColor || '#ebe424',
+    '--secondary': theme.secondaryColor || '#ae1e8f',
     '--bg': theme.backgroundColor || '#ffffff',
     '--text': theme.textColor || '#111827',
     '--font': theme.fontFamily || 'Inter, sans-serif',

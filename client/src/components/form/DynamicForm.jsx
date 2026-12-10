@@ -11,11 +11,12 @@ export default function DynamicForm({
   previewMode = false,
   submitting = false,
   serverErrors = [],
+  initialValues = {},
   onSubmit,
   submitLabel = 'Complete Registration',
   buttonStyle = 'rounded',
 }) {
-  const [values, setValues] = useState({});
+  const [values, setValues] = useState(() => ({ ...initialValues }));
   const [selectedTicketId, setSelectedTicketId] = useState('');
   const [errors, setErrors] = useState({});
 
@@ -140,8 +141,8 @@ export default function DynamicForm({
     buttonStyle === 'pill'
       ? 'rounded-full'
       : buttonStyle === 'square'
-      ? 'rounded-none'
-      : 'rounded-lg';
+        ? 'rounded-none'
+        : 'rounded-lg';
 
   if (isDisabled) {
     const messages = {
@@ -179,11 +180,10 @@ export default function DynamicForm({
                   type="button"
                   disabled={soldOut && !previewMode}
                   onClick={() => setSelectedTicketId(ticket._id)}
-                  className={`cursor-pointer rounded-lg border p-3 text-left transition-colors ${
-                    selected
-                      ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-200'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
-                  } ${soldOut && !previewMode ? 'cursor-not-allowed opacity-50' : ''}`}
+                  className={`cursor-pointer rounded-lg border p-3 text-left transition-colors ${selected
+                    ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-200'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                    } ${soldOut && !previewMode ? 'cursor-not-allowed opacity-50' : ''}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-slate-900">
@@ -212,11 +212,10 @@ export default function DynamicForm({
       {sortedFields.map((field) => {
         const val = values[field.key] ?? '';
         const err = errors[field.key];
-        const commonInputClass = `w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 ${
-          err
-            ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-            : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200'
-        }`;
+        const commonInputClass = `w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 ${err
+          ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+          : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200'
+          }`;
 
         return (
           <div key={field.key}>
@@ -289,8 +288,8 @@ export default function DynamicForm({
                   field.type === 'phone'
                     ? 'tel'
                     : field.type === 'file'
-                    ? 'text'
-                    : field.type
+                      ? 'text'
+                      : field.type
                 }
                 value={val}
                 placeholder={

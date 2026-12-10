@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import DashboardLayout from './components/layout/DashboardLayout';
 import LoginPage from './pages/auth/LoginPage';
@@ -7,6 +7,7 @@ import DashboardPage from './pages/dashboard/DashboardPage';
 import MyEventsPage from './pages/event/MyEventsPage';
 import CreateEventWizardPage from './pages/event/CreateEventWizardPage';
 import ManageEventPage from './pages/event/ManageEventPage';
+import HomePage from './pages/public/HomePage';
 import PublicEventPage from './pages/public/PublicEventPage';
 import RegistrationConfirmationPage from './pages/public/RegistrationConfirmationPage';
 import EventUnavailablePage from './pages/public/EventUnavailablePage';
@@ -16,7 +17,8 @@ import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 export default function App() {
   return (
     <Routes>
-      {/* Public visitor routes (no login) */}
+      {/* Public application landing page & visitor routes */}
+      <Route path="/" element={<HomePage />} />
       <Route path="/event/:slug" element={<PublicEventPage />} />
       <Route
         path="/registration/:registrationId"
@@ -41,8 +43,7 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* Default & 404 fallback */}
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      {/* 404 fallback */}
       <Route
         path="*"
         element={

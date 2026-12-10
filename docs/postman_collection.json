@@ -379,8 +379,15 @@
       ]
     },
     {
-      "name": "Public (No Login)",
+      "name": "Public",
       "item": [
+        {
+          "name": "List Public Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/events"
+          }
+        },
         {
           "name": "Get Public Event",
           "request": {
@@ -389,10 +396,13 @@
           }
         },
         {
-          "name": "Register Participant",
+          "name": "Register Participant (Requires Login)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
             "url": "{{baseUrl}}/public/events/{{eventSlug}}/register",
             "body": {
               "mode": "raw",

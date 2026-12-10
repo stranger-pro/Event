@@ -58,13 +58,13 @@ function buildDynamicDataSchema(fields = []) {
 
       schema = field.required
         ? z.preprocess((val) => {
-            if (val === '' || val === null || val === undefined) return undefined;
-            return val;
-          }, numSchema)
+          if (val === '' || val === null || val === undefined) return undefined;
+          return val;
+        }, numSchema)
         : z.preprocess(
-            (val) => (val === '' || val === null ? undefined : val),
-            numSchema.optional()
-          );
+          (val) => (val === '' || val === null ? undefined : val),
+          numSchema.optional()
+        );
     } else if (field.type === 'checkbox') {
       let arrSchema = z
         .array(z.string().trim(), { error: `${label} must be a list of choices` })
@@ -151,7 +151,7 @@ async function rollbackCounters(ticketId, eventId) {
 }
 
 // Register a participant safely with validation, atomic seat locking, and email
-async function registerParticipant(slug, payload) {
+async function registerParticipant(slug, payload, userId = null) {
   const { ticketCategoryId, data } = payload || {};
 
   if (!ticketCategoryId || !mongoose.Types.ObjectId.isValid(ticketCategoryId)) {
@@ -208,12 +208,15 @@ async function registerParticipant(slug, payload) {
   const name = String(cleanData.full_name || cleanData.name || '').trim();
   const phone = String(cleanData.phone || '').trim();
 
-  // Friendly pre-check for duplicate email in the same event
-  const existing = await Registration.findOne({ event: event._id, email })
+  // Friendly pre-check for duplicate registration in the same event
+  const duplicateQuery = userId
+    ? { event: event._id, status: 'confirmed', $or: [{ email }, { user: userId }] }
+    : { event: event._id, email };
+  const existing = await Registration.findOne(duplicateQuery)
     .select('_id')
     .lean();
   if (existing) {
-    throw new ApiError(409, 'This email is already registered for this event');
+    throw new ApiError(409, 'You have already registered for this event');
   }
 
   // Step A: Atomically reserve one seat in the chosen ticket category
@@ -234,9 +237,9 @@ async function registerParticipant(slug, payload) {
   // Step B: Atomically reserve one seat on the event counter
   const eventFilter = event.maxRegistrations
     ? {
-        _id: event._id,
-        $expr: { $lt: ['$registrationCount', '$maxRegistrations'] },
-      }
+      _id: event._id,
+      $expr: { $lt: ['$registrationCount', '$maxRegistrations'] },
+    }
     : { _id: event._id };
 
   const reservedEvent = await Event.findOneAndUpdate(
@@ -262,6 +265,7 @@ async function registerParticipant(slug, payload) {
     try {
       registration = await Registration.create({
         event: event._id,
+        user: userId,
         ticketCategory: ticketCategory._id,
         registrationId,
         data: cleanData,

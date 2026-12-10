@@ -17,8 +17,8 @@ const organizationSchema = new mongoose.Schema(
     },
     phone: {
       type: String,
-      required: [true, 'Phone number is required'],
       trim: true,
+      default: '',
     },
     password: {
       type: String,
@@ -40,7 +40,7 @@ const organizationSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['org', 'admin'],
+      enum: ['org', 'participant', 'admin'],
       default: 'org',
     },
     isActive: {

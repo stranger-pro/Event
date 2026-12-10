@@ -28,7 +28,7 @@ A full-stack MERN platform where organizations sign up, create events, design no
 - **Landing Page Builder:** Hero heading/subheading, highlights, add/remove/enable/disable/reorder sections, editors for all 7 section types (`about`, `schedule`, `speakers`, `sponsors`, `venue`, `faqs`, `contact`), speaker/sponsor image uploads, theme/template appearance controls, live preview & full-page preview, XSS HTML/script stripping.
 - **Dynamic Form Builder:** One-click preset field library + custom fields across all 9 core types (`text`, `textarea`, `email`, `phone`, `number`, `dropdown`, `radio`, `checkbox`, `date`), options & validation rules (`min`/`max`, `minLength`/`maxLength`), mandatory non-removable `email` field, and live `DynamicForm` preview.
 - **Ticket Categories & Limits:** Free ticket tiers with quantities, remaining seats virtual, delete/reduce guards when registrations exist, registration start/end dates, and `maxRegistrations`.
-- **Public Event Page & Registration:** Unauthenticated `/event/:slug`, registration state computation (`open`, `not_started`, `closed`, `sold_out`), dynamic server Zod validation, atomic `$expr` seat reservation with counter rollback, unique registration ID (`PREFIX-XXXXXX`), duplicate email protection (`409`), confirmation page `/registration/:registrationId`, and SEO `<title>` / meta description.
+- **Public Event Directory, Event Page & Registration:** Application landing page (`/`) with header (logo, Login/Sign Up or Dashboard) and searchable published event cards; unauthenticated `/event/:slug` viewing; login-gated registration (`POST /public/events/:slug/register` protected by JWT, redirecting back to `/event/:slug` after login/signup); registration state computation (`open`, `not_started`, `closed`, `sold_out`), dynamic server Zod validation, atomic `$expr` seat reservation with counter rollback, unique registration ID (`PREFIX-XXXXXX`), duplicate email protection (`409`), confirmation page `/registration/:registrationId`, and SEO `<title>` / meta description.
 - **Participant Dashboard & Export:** Per-category stats, debounced search, ticket & date filters, pagination, full-submission detail modal, and CSV export with formula-injection escaping (`=`, `+`, `-`, `@`).
 
 ### Bonus Features Implemented
@@ -205,7 +205,7 @@ Full Postman collection available at [docs/postman_collection.json](docs/postman
 - **Events:** `POST /events`, `GET /events`, `GET /events/:id`, `PUT /events/:id`, `DELETE /events/:id`, `PATCH /events/:id/publish`, `/unpublish`, `/close-registrations`, `/cancel`
 - **Builders & Tickets:** `GET/PUT /events/:id/landing-page`, `POST /events/:id/landing-page/upload`, `GET/PUT /events/:id/form`, `GET/POST /events/:id/tickets`, `PUT/DELETE /events/:id/tickets/:ticketId`, `PUT /events/:id/registration-settings`
 - **Participants & Stats:** `GET /events/:id/stats`, `GET /events/:id/participants`, `GET /events/:id/participants/:regId`, `GET /events/:id/participants/export`
-- **Public:** `GET /public/events/:slug`, `POST /public/events/:slug/register`, `GET /public/registrations/:registrationId`, `GET /public/registrations/:registrationId/ticket`
+- **Public:** `GET /public/events`, `GET /public/events/:slug`, `POST /public/events/:slug/register` (auth required), `GET /public/registrations/:registrationId`, `GET /public/registrations/:registrationId/ticket`
 - **Admin:** `POST /admin/login`, `GET /admin/stats`, `GET /admin/organizations`, `PATCH /admin/organizations/:id/status`, `GET /admin/events`, `PATCH /admin/events/:id/takedown`
 
 ---

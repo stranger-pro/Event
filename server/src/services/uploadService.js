@@ -4,8 +4,8 @@ const ApiError = require('../utils/ApiError');
 function isCloudinaryConfigured() {
   return Boolean(
     process.env.CLOUDINARY_CLOUD_NAME &&
-      process.env.CLOUDINARY_API_KEY &&
-      process.env.CLOUDINARY_API_SECRET
+    process.env.CLOUDINARY_API_KEY &&
+    process.env.CLOUDINARY_API_SECRET
   );
 }
 
@@ -20,7 +20,7 @@ function uploadToCloudinary(buffer, folder = 'event-platform') {
       { folder, resource_type: 'image' },
       (error, result) => {
         if (error) {
-          return reject(new ApiError(500, 'Failed to upload image to Cloudinary'));
+          return reject(new ApiError(500, `Failed to upload image to Cloudinary `));
         }
         resolve({
           url: result.secure_url,

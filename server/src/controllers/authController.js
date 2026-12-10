@@ -29,11 +29,20 @@ function formatOrg(org) {
 
 // POST /api/auth/register
 const register = asyncHandler(async (req, res) => {
-  const { name, email, phone, password, description } = req.body;
+  const { name, email, phone, password, description, role } = req.body;
+
+  if (!name || !email || !phone || !password || !role) {
+    throw new ApiError(400, 'All fields are required');
+  }
+
 
   const existingOrg = await Organization.findOne({ email });
   if (existingOrg) {
     throw new ApiError(409, 'Email is already registered');
+  }
+
+  if (phone.length != 10) {
+    throw new ApiError(400, 'Phone Number Must Be 10 Digits');
   }
 
   let logoUrl = '';
@@ -48,6 +57,8 @@ const register = asyncHandler(async (req, res) => {
     logoPublicId = uploaded.publicId;
   }
 
+
+
   let org;
   try {
     org = await Organization.create({
@@ -55,6 +66,7 @@ const register = asyncHandler(async (req, res) => {
       email,
       phone,
       password,
+      role,
       description,
       logoUrl,
       logoPublicId,
